@@ -1,1 +1,52 @@
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ topic.title + ' · ' if topic }}OOPsVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="topbar"><button class="menu-btn" id="menuBtn">☰</button>
+<a class="brand" href="/"><span class="brand-mark">O</span><span>OOPs<span class="brand-accent">Verse</span></span></a>
+<input id="search" class="search" placeholder="Search syllabus…">
+<div class="top-actions"><span class="course-label">JAVA · OOP</span><button id="themeBtn" class="icon-btn">☾</button></div></header>
+<div class="app-shell"><aside class="sidebar" id="sidebar"><div class="side-heading"><span>YOUR SYLLABUS</span><span class="pill">{{ total }} topics</span></div>
+<div id="syllabusNav">{% for m in tree %}<div class="nav-module"><div class="nav-module-title">{{ m.name }} <b class="modpct" data-mod="{{ m.name }}"></b></div>
+{% for u in m.units %}<div class="nav-unit"><button class="unit-toggle"><span>{{ u.name }}</span><span>▾</span></button><div class="topic-list">
+{% for g in u.groups %}{% if g.name %}<div class="grp">{{ g.name }}</div>{% endif %}{% for t in g.topics %}
+<a class="topic-link {{ 'active' if topic and topic.slug==t.slug }}" data-slug="{{ t.slug }}" data-mod="{{ t.module }}" href="{{ url_for('topic', slug=t.slug) }}">{{ t.title }}<span class="tick"></span></a>
+{% endfor %}{% endfor %}</div></div>{% endfor %}</div>{% endfor %}</div>
+<div class="side-footer"><div class="progress-label"><span>Learning journey</span><b id="progressText">0%</b></div><div class="progress-track"><div id="progressBar"></div></div></div></aside>
+<main class="main">
+{% if not topic %}
+<section class="hero"><div class="eyebrow">LEARN · VISUALIZE · CODE</div><h1>Understand Java.<br><span>Think in objects.</span></h1><p>Story-driven lessons, visual explanations, a live Java compiler and practice questions for every topic in your syllabus.</p>
+<a class="primary-btn" href="{{ url_for('topic', slug='java-buzzwords') }}">Start learning →</a></section>
+<div class="section-heading" style="margin-top:30px"><div><div class="eyebrow">CONTINUE</div><h2>Recent &amp; bookmarked</h2></div></div><div id="recent" class="module-cards"></div>
+<div class="section-heading" style="margin-top:30px"><div><div class="eyebrow">COURSE MAP</div><h2>Modules</h2></div></div>
+<div class="module-cards">{% for m in tree %}<div class="module-card"><div class="module-num">{{ m.name }}</div>{% for u in m.units %}<p><b>{{ u.name }}</b></p>{% endfor %}</div>{% endfor %}</div>
+{% else %}
+<div class="lesson-header"><div class="breadcrumbs">{{ topic.module }} → {{ topic.unit }} → <b>{{ topic.title }}</b></div>
+<h1>{{ topic.title }} <button class="icon-btn" id="bmBtn" title="Bookmark">☆</button></h1>
+{% if not c.authored %}<p>⚠ Starter page — full lesson content not yet authored.</p>{% endif %}</div>
+<section class="lesson-section"><h2>📖 1. Story</h2><p>{{ c.story }}</p></section>
+<section class="lesson-section"><h2>🧠 2. Concept explained</h2>{% for h,tx in c.explanation %}<h3>{{ h }}</h3><p>{{ tx }}</p>{% endfor %}</section>
+<section class="lesson-section"><h2>🎨 3. Visual explanation</h2><div class="visual-box" id="flow">{% for s in c.visual.steps %}<div class="visual-node">{{ s }}</div>{% if not loop.last %}<span class="visual-arrow">→</span>{% endif %}{% endfor %}</div>
+<p><button class="reset-btn" id="animBtn">▶ Step through</button></p></section>
+<section class="lesson-section"><h2>💻 4. Example program</h2><p><b>Problem:</b> {{ c.example.problem }}</p><pre>{{ c.example.code }}</pre><p>{{ c.example.explanation }}</p>
+<div class="output">{{ c.example.output }}</div><ul>{% for o in c.example.observations %}<li>{{ o }}</li>{% endfor %}</ul></section>
+<section class="lesson-section"><h2>⚙ 5. Java compiler</h2><div class="compiler"><div class="compiler-top"><span>Main.java <small>(public class must be Main)</small></span></div>
+<textarea id="code"></textarea><label>Input (stdin)</label><input id="stdin">
+<div class="compiler-actions"><button class="run-btn" id="runBtn">▶ Run</button><button class="reset-btn" id="resetBtn">Reset</button><button class="copy-btn" id="copyBtn">Copy</button></div>
+<div class="console" id="console">Output appears here.</div></div></section>
+<section class="lesson-section"><h2>✅ 6. Practice</h2><div id="quiz"></div></section>
+<div class="lesson-nav">{% if prev %}<a href="{{ url_for('topic', slug=prev.slug) }}"><button>← {{ prev.title }}</button></a>{% else %}<span></span>{% endif %}
+<button class="complete-btn" id="doneBtn">Mark complete</button>{% if next %}<a href="{{ url_for('topic', slug=next.slug) }}"><button>{{ next.title }} →</button></a>{% else %}<span></span>{% endif %}</div>
+<script>const TOPIC={{ topic|tojson }}, C={{ c|tojson }};</script>
+{% endif %}
+</main></div>
+<button id="chatFab" class="chat-fab" aria-label="Ask the tutor">💬 Ask Tutor</button>
+<div id="chatPanel" class="chat-panel" hidden><div class="chat-head"><b>OOPsVerse Tutor</b><button id="chatClose" class="icon-btn">✕</button></div>
+<div id="chatLog" class="chat-log"></div>
+<div class="chat-chips"><button class="chip">Explain this topic simply</button><button class="chip">Give me another example</button><button class="chip">Common mistakes?</button></div>
+<div class="chat-in"><input id="chatInput" placeholder="Ask a Java question…" maxlength="500"><button id="chatSend" class="run-btn">Send</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
