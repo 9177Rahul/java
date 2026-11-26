@@ -1,1 +1,139 @@
-
+{
+ "story": "Asha runs a school office. Every student has a name, roll number and marks, and every student can be asked to show their report. Instead of writing the same rules for 500 students, she designs one blank form (a template) and photocopies it for each student. In Java, that blank form is a class and each filled copy is an object.",
+ "explanation": [
+  [
+   "Definition",
+   "A class is a user-defined blueprint that groups data (fields) and behaviour (methods) of a kind of thing."
+  ],
+  [
+   "Why it is required",
+   "Real programs model many similar things. A class lets you describe them once and reuse the description."
+  ],
+  [
+   "Problems it solves",
+   "Avoids scattered variables, reduces duplication and keeps related data and operations together (encapsulation)."
+  ],
+  [
+   "Internal working",
+   "The class is loaded by the JVM once. Each 'new' allocates an object on the heap with its own copy of the instance fields."
+  ],
+  [
+   "Syntax",
+   "class Name { type field; returnType method(params) { ... } }"
+  ],
+  [
+   "Components",
+   "Fields, methods, constructors, nested classes and initializer blocks."
+  ],
+  [
+   "Advantages and limitations",
+   "Advantages: reuse, organisation, modelling. Limitation: a poorly designed class hierarchy makes code harder to change."
+  ],
+  [
+   "Applications",
+   "Student records, bank accounts, game characters, GUI components."
+  ]
+ ],
+ "visual": {
+  "steps": [
+   "Class Student (blueprint)",
+   "new Student()",
+   "Object s1 on heap",
+   "s1.name = Asha",
+   "s1.show()"
+  ]
+ },
+ "example": {
+  "problem": "Create a Student class with name and marks, and display one student's details.",
+  "code": "public class Main {\n  static class Student {\n    String name;\n    int marks;\n    void show() { System.out.println(name + \" scored \" + marks); }\n  }\n  public static void main(String[] args) {\n    Student s = new Student();\n    s.name = \"Asha\";\n    s.marks = 92;\n    s.show();\n  }\n}",
+  "explanation": "Student declares two fields and a method. main creates an object with new, sets its fields and calls show().",
+  "output": "Asha scored 92",
+  "observations": [
+   "Fields get default values (null, 0) until assigned.",
+   "Each object has its own copy of name and marks."
+  ]
+ },
+ "quiz": {
+  "mcq": [
+   {
+    "q": "A class is best described as:",
+    "options": [
+     "A running object",
+     "A blueprint for objects",
+     "A method",
+     "A variable"
+    ],
+    "answer": 1,
+    "why": "A class defines structure and behaviour; objects are created from it."
+   },
+   {
+    "q": "Which keyword creates an object?",
+    "options": [
+     "class",
+     "this",
+     "new",
+     "static"
+    ],
+    "answer": 2,
+    "why": "new allocates memory and calls a constructor."
+   },
+   {
+    "q": "Fields declared in a class are also called:",
+    "options": [
+     "Local variables",
+     "Instance variables",
+     "Constants",
+     "Packages"
+    ],
+    "answer": 1,
+    "why": "Non-static fields belong to each object."
+   },
+   {
+    "q": "Default value of an int field is:",
+    "options": [
+     "null",
+     "1",
+     "0",
+     "undefined"
+    ],
+    "answer": 2,
+    "why": "Numeric fields default to 0."
+   },
+   {
+    "q": "Objects are stored in:",
+    "options": [
+     "Stack only",
+     "Heap",
+     "Registers",
+     "Class file"
+    ],
+    "answer": 1,
+    "why": "Objects live on the heap; references may live on the stack."
+   }
+  ],
+  "concept": [
+   {
+    "q": "Differentiate a class from an object.",
+    "a": "A class is a template defined once; an object is a runtime instance of it with its own state."
+   },
+   {
+    "q": "Why group fields and methods in one class?",
+    "a": "It keeps related data and behaviour together, supporting encapsulation and reuse."
+   }
+  ],
+  "output": [
+   {
+    "code": "class A { int x; }\npublic class Main { public static void main(String[] a){ A o = new A(); System.out.println(o.x); } }",
+    "a": "0 — int fields default to 0."
+   },
+   {
+    "code": "class A { String s; }\npublic class Main { public static void main(String[] a){ A o = new A(); System.out.println(o.s); } }",
+    "a": "null — reference fields default to null."
+   }
+  ],
+  "challenge": {
+   "q": "Write a Book class with title and price, and print two different books.",
+   "a": "Hint: create two objects with new Book(), set fields on each, and add a show() method."
+  }
+ }
+}
