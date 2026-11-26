@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: oopsverse-java-learning
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: JUDGE0_URL
+        value: https://ce.judge0.com
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CHAT_MODEL
+        value: claude-haiku-5-5
